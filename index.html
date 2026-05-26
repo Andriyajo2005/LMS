@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: black;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+
+
+        .navbar {
+            background: rgba(3, 37, 3, 0.527);
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .nav-link {
+            color: white !important;
+            margin-left: 15px;
+        }
+
+
+
+        .hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=1200&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            font-weight: bold;
+        }
+
+        .hero p {
+            font-size: 20px;
+        }
+
+        /* Book Cards */
+
+        .book-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.4s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .book-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .book-card img {
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .price {
+            color: rgba(3, 37, 3, 0.527);
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+
+
+        .form-section {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+
+
+        footer {
+            background:rgba(3, 37, 3, 0.527);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-book-half"></i> The Discovery Center
+            </a>
+
+            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#books">Books</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#addBook">Add Book</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Hero Section -->
+
+    <section class="hero" id="home">
+        <div>
+            <h1>Welcome To The Discovery Center</h1>
+            <p>Explore Books, Add Books and Manage Your Library</p>
+            <button class="btn btn-success btn-lg mt-3">
+                Explore Books
+            </button>
+        </div>
+    </section>
+
+
+    <!-- Books Section -->
+
+    <section class="container py-5" id="books">
+
+        <h2 class="text-center mb-5 fw-bold text-light">Available Books</h2>
+
+        <div class="row g-4" id="bookContainer">
+
+            <!-- Books will appear here -->
+
+        </div>
+
+    </section>
+
+
+    <!-- Add Book Section -->
+
+    <section class="container pb-5" id="addBook">
+
+        <div class="form-section">
+
+            <h2 class="text-center mb-4 fw-bold">Add New Book</h2>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+                    <input type="text" id="bookName" class="form-control" placeholder="Enter Book Name">
+                </div>
+
+                <div class="col-md-6">
+                    <input type="text" id="authorName" class="form-control" placeholder="Enter Author Name">
+                </div>
+
+                <div class="col-md-6">
+                    <input type="number" id="bookPrice" class="form-control" placeholder="Enter Price">
+                </div>
+
+                <div class="col-md-6">
+                    <input type="file" id="bookImage" class="form-control" accept="image/*">
+                </div>
+
+                <div class="col-12">
+                    <textarea id="bookDescription" class="form-control" rows="4"
+                        placeholder="Enter Book Description"></textarea>
+                </div>
+
+            </div>
+
+            <div class="text-center mt-4">
+                <button class="btn btn-success px-5" onclick="addBook()">
+                    Add Book
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer>
+        <h5>Library Management System</h5>
+        
+    </footer>
+
+
+
+
+
+
+</body>
+<script>
+
+    let books = [
+
+        {
+            id: 1,
+            name: 'Harry Potter',
+            author: 'J.K.Rowling',
+            price: 499,
+            description: 'The novels chronicle the lives of a young wizard, Harry Potter, and his friends, Ron Weasley and Hermione Granger, all of whom are students at Hogwarts School of Witchcraft and Wizardry.',
+            image: 'https://kids.scholastic.com/content/kids64/en/books/harry-potter/_jcr_content/root/responsivegrid/responsivegrid_67347_1922976661/responsivegrid/responsivegrid/responsivegrid/image.coreimg.100.1024.png/1773261159038/9780545791441-harrypotterandthehalfbloodprince-3dspineout-%281%29.png'
+        },
+
+        {
+            id: 2,
+            name: 'Forty Rules of Love',
+            author: 'Elif Shafak',
+            price: 350,
+            description: ' It is about the Persian mystic poet Maulana Jalal-Ud-Din, known as Rumi and his companion Shams Tabrizi. This book explains how Shams transformed a scholar into a Sufi through love. ',
+            image: 'https://i.pinimg.com/736x/90/27/c9/9027c9908bae8401ed02088534bd6edd.jpg'
+        },
+
+        {
+            id: 3,
+            name: 'The Alchemist',
+            author: 'Paulo Coelho',
+            price: 420,
+            description: 'A motivational novel about following dreams and destiny.',
+            image: 'https://i.pinimg.com/736x/d8/73/fd/d873fdf39922a85e4ed8d3cd36a77157.jpg'
+        }
+
+    ];
+
+
+    // Display Books
+
+    function displayBooks() {
+
+        let container = document.getElementById('bookContainer');
+
+        container.innerHTML = '';
+
+        books.forEach((book, index) => {
+
+            container.innerHTML += `
+
+                    <div class="col-lg-4 col-md-6">
+
+                        <div class="card book-card h-100">
+
+                            <img src="${book.image}" class="card-img-top">
+
+                            <div class="card-body d-flex flex-column">
+
+                                <h4>${book.name}</h4>
+
+                                <h6 class="text-muted mb-3">
+                                    By ${book.author}
+                                </h6>
+
+                                <p>${book.description}</p>
+
+                                <div class="mt-auto">
+
+                                    <p class="price">₹ ${book.price}</p>
+
+                                    <button class="btn btn-warning me-2" onclick="editBook(${index})">
+                                        Edit
+                                    </button>
+
+                                    <button class="btn btn-danger" onclick="deleteBook(${index})">
+                                        Delete
+                                    </button>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                `;
+        })
+    }
+
+
+    // Add Book
+
+    function addBook() {
+
+        let name = document.getElementById('bookName').value;
+        let author = document.getElementById('authorName').value;
+        let price = document.getElementById('bookPrice').value;
+        let description = document.getElementById('bookDescription').value;
+        let imageInput = document.getElementById('bookImage');
+
+        if (name === '' || author === '' || price === '' || description === '') {
+            alert('Please fill all fields');
+            return;
+        }
+
+        let file = imageInput.files[0];
+
+        if (file) {
+
+            let reader = new FileReader();
+
+            reader.onload = function (e) {
+
+                let book = {
+                    id: books.length + 1,
+                    name,
+                    author,
+                    price,
+                    description,
+                    image: e.target.result
+                }
+
+                books.push(book);
+
+                displayBooks();
+
+                clearForm();
+            }
+
+            reader.readAsDataURL(file);
+        }
+        else {
+
+            let book = {
+                id: books.length + 1,
+                name,
+                author,
+                price,
+                description,
+                image: 'https://via.placeholder.com/300x300'
+            }
+
+            books.push(book);
+
+            displayBooks();
+
+            clearForm();
+        }
+
+    }
+
+
+    // Delete Book
+
+    function deleteBook(index) {
+
+        let confirmDelete = confirm('Do you want to delete this book?');
+
+        if (confirmDelete) {
+            books.splice(index, 1);
+            displayBooks();
+        }
+    }
+
+
+    // Edit Book
+
+    function editBook(index) {
+
+        let book = books[index];
+
+        document.getElementById('bookName').value = book.name;
+        document.getElementById('authorName').value = book.author;
+        document.getElementById('bookPrice').value = book.price;
+        document.getElementById('bookDescription').value = book.description;
+
+        deleteBook(index);
+
+        window.scrollTo({
+            top: document.getElementById('addBook').offsetTop,
+            behavior: 'smooth'
+        })
+
+    }
+
+
+
+
+    function clearForm() {
+
+        document.getElementById('bookName').value = '';
+        document.getElementById('authorName').value = '';
+        document.getElementById('bookPrice').value = '';
+        document.getElementById('bookDescription').value = '';
+        document.getElementById('bookImage').value = '';
+    }
+
+
+    displayBooks();
+
+</script>
+
+</html>
